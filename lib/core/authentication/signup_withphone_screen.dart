@@ -21,6 +21,8 @@ class _SignInWithPhoneScreenState extends State<SignUpWithPhoneScreen> {
 
   @override
   Widget build(BuildContext context) {
+     var height = MediaQuery.of(context).size.height;
+     var width = MediaQuery.of(context).size.width;
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -30,8 +32,9 @@ class _SignInWithPhoneScreenState extends State<SignUpWithPhoneScreen> {
           },
         ),
       ),
-      body: Center(
-        child: Padding(
+      body: Scaffold(
+        body: 
+         Padding(
           padding: const EdgeInsets.all(16.0),
           child: Form(
             key: _formKey,
@@ -48,7 +51,7 @@ class _SignInWithPhoneScreenState extends State<SignUpWithPhoneScreen> {
                         fontWeight: FontWeight.w900,
                       ),
                     ),
-                    const SizedBox(height: 10),
+                     SizedBox(height: height * 0.02),
                     const Text(
                       "Sign Up to Wikala",
                       style: TextStyle(color: Color(0xff204F38), fontSize: 24),
@@ -65,7 +68,7 @@ class _SignInWithPhoneScreenState extends State<SignUpWithPhoneScreen> {
                         ),
                       ),
                     ),
-                    SizedBox(height: 6),
+                     SizedBox(height: height * 0.01),
                     // Name Field
                     TextFormField(
                       controller: nameController,
@@ -88,7 +91,7 @@ class _SignInWithPhoneScreenState extends State<SignUpWithPhoneScreen> {
                       ),
                     ),
 
-                    const SizedBox(height: 20),
+                   SizedBox(height: height * 0.03),
 
                     // ======= Phone Number with WhatsApp ==========
                     Align(
@@ -102,7 +105,7 @@ class _SignInWithPhoneScreenState extends State<SignUpWithPhoneScreen> {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 6),
+                     SizedBox(height: height * 0.01),
                     Container(
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(30),
@@ -110,7 +113,7 @@ class _SignInWithPhoneScreenState extends State<SignUpWithPhoneScreen> {
                       ),
                       child: Row(
                         children: [
-                          const SizedBox(width: 8),
+                            SizedBox(width: width*0.01),
                           DropdownButton<String>(
                             value: selectedCountryCode,
                             underline: const SizedBox(),
@@ -126,7 +129,7 @@ class _SignInWithPhoneScreenState extends State<SignUpWithPhoneScreen> {
                             },
                           ),
                           Container(height: 25, width: 1, color: Colors.grey),
-                          const SizedBox(width: 8),
+                           SizedBox(width: width*0.01),
                           Expanded(
                             child: TextFormField(
                               controller: phoneController,
@@ -147,7 +150,7 @@ class _SignInWithPhoneScreenState extends State<SignUpWithPhoneScreen> {
                         ],
                       ),
                     ),
-                    SizedBox(height: 20,),
+                    SizedBox(height: height * 0.01),
                     Align(
                       alignment: Alignment.centerLeft,
                       child: const Text(
@@ -159,7 +162,7 @@ class _SignInWithPhoneScreenState extends State<SignUpWithPhoneScreen> {
                         ),
                       ),
                     ),
-                    SizedBox(height: 6),
+                    SizedBox(height: height * 0.01),
                     // Name Field
                     TextFormField(
                       controller: nameController,
@@ -183,16 +186,17 @@ class _SignInWithPhoneScreenState extends State<SignUpWithPhoneScreen> {
                         ),
                       ),
                     ),
-
-                    const SizedBox(height: 30),
+  SizedBox(height: height * 0.03),
 
                     // Sign Up Button
                     CustomFilledButton(
-                      onPressed: () {},
+                      onPressed: () {
+                          Navigator.pushNamed(context, LoginScreen.routeName);
+                      },
                       child: const Text("Sign Up"),
                     ),
 
-                    const SizedBox(height: 20),
+                   SizedBox(height: height * 0.02),
 
                     // Already have account
                     Row(

@@ -10,6 +10,8 @@ class AuthScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var height = MediaQuery.of(context).size.height;
+     var width = MediaQuery.of(context).size.width;
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -40,7 +42,7 @@ class AuthScreen extends StatelessWidget {
                 "Welcome to Our App",
                 style: TextStyle(color: Color(0xff204F38), fontSize: 24),
               ),
-              const SizedBox(height: 30),
+               SizedBox(height: height * 0.03),
 
               OutlinedButton(
                 style: OutlinedButton.styleFrom(
@@ -59,13 +61,13 @@ class AuthScreen extends StatelessWidget {
                     Icon(Icons.call, color: Colors.black),
                     SizedBox(width: 10),
                     Text(
-                      "Continue with Phone",
+                      "Sign in with Phone Number",
                       style: TextStyle(color: Color(0xff204F38)),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 10),
+               SizedBox(height: height * 0.02),
 
               OutlinedButton(
                 style: OutlinedButton.styleFrom(
@@ -76,11 +78,11 @@ class AuthScreen extends StatelessWidget {
                   minimumSize: const Size(double.infinity, 50),
                 ),
                 onPressed: () {},
-                child: const Row(
+                child:  Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Icon(FontAwesomeIcons.google, color: Color(0xff242729)),
-                    SizedBox(width: 10),
+                    SizedBox(width: width*0.02),
                     Text(
                       "Sign in with Google",
                       style: TextStyle(color: Color(0xff204F38)),
@@ -88,7 +90,7 @@ class AuthScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: 10),
+               SizedBox(height: height * 0.01),
 
               FilledButton(
                 style: OutlinedButton.styleFrom(
@@ -112,7 +114,7 @@ class AuthScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              SizedBox(height: 5),
+               SizedBox(height: height * 0.01),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [

@@ -31,6 +31,7 @@ class _ExportAppState extends State<ExportApp> {
         "description": "Order is arrived at your Place",
       },
     ];
+    var height = MediaQuery.of(context).size.height;
     return Scaffold(
       body: Padding(
         padding: const EdgeInsets.all(16),
@@ -46,7 +47,7 @@ class _ExportAppState extends State<ExportApp> {
             return Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Row(children: [Image.asset(pages[index]['image']!)]),
+            Image.asset(pages[index]['image']!),
                 const SizedBox(height: 20),
                 Text(
                   pages[index]['title']!,
@@ -55,12 +56,12 @@ class _ExportAppState extends State<ExportApp> {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                const SizedBox(height: 10),
+                SizedBox(height: height * 0.02),
                 Text(
                   pages[index]['description']!,
                   style: const TextStyle(fontSize: 16, color: Colors.grey),
                 ),
-                SizedBox(height: 30),
+                SizedBox(height: height * 0.02),
                 SmoothPageIndicator(
                   controller: _pageController,
                   count: pages.length,
@@ -70,8 +71,7 @@ class _ExportAppState extends State<ExportApp> {
                     activeDotColor: Colors.green,
                   ),
                 ),
-                SizedBox(height: 30),
-
+                SizedBox(height: height * 0.02),
                 FilledButton(
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Color(0xff204F38),

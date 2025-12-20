@@ -7,12 +7,14 @@ class CustomFilledButton extends StatelessWidget {
   final Color borderColor;
   final double borderRadius;
   final Size minimumSize;
+  final ButtonStyle? style;
 
   const CustomFilledButton({
     super.key,
     required this.onPressed,
     required this.child,
     this.backgroundColor = const Color(0xff204F38),
+    this.style,
     this.borderColor = const Color(0xff204F38),
     this.borderRadius = 24,
     this.minimumSize = const Size(double.infinity, 50),
@@ -21,13 +23,13 @@ class CustomFilledButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FilledButton(
-      style: OutlinedButton.styleFrom(
+      style: FilledButton.styleFrom(
         backgroundColor: backgroundColor,
-        side: BorderSide(color: borderColor),
+        minimumSize: minimumSize,
+        padding: const EdgeInsets.symmetric(vertical: 14),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(borderRadius),
         ),
-        minimumSize: minimumSize,
       ),
       onPressed: onPressed,
       child: child,

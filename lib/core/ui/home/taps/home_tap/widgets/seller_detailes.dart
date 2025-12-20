@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fruits_app/core/ui/home/taps/cart/cart_tap.dart';
 
 class SellerDetails extends StatefulWidget {
   const SellerDetails({super.key});
@@ -156,7 +157,9 @@ class _SellerDetailsState extends State<SellerDetails> {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [ FilledButton(style: ButtonStyle(backgroundColor: WidgetStateProperty.all(Color(0xff204F38))),
                     
-                    onPressed: (){}, child: Row(children: [
+                    onPressed: (){
+                      Navigator.pushNamed(context, CartTap.routeName);
+                    }, child: Row(children: [
                     Icon(Icons.shopping_cart_outlined, color: Colors.white,),
                     SizedBox(width: 8,),
                     Text("Add to Cart", style: TextStyle(color: Colors.white),)

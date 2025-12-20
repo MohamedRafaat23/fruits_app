@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:fruits_app/core/ui/home/taps/cart_tap.dart';
-import 'package:fruits_app/core/ui/home/taps/fave_tap.dart';
-import 'package:fruits_app/core/ui/home/taps/home/home_tap.dart';
-import 'package:fruits_app/core/ui/home/taps/menu_tap.dart';
-import 'package:fruits_app/core/ui/home/taps/ordars_tap.dart';
+import 'package:fruits_app/core/ui/home/taps/cart/cart_tap.dart';
+import 'package:fruits_app/core/ui/home/taps/fav/fave_tap.dart';
+import 'package:fruits_app/core/ui/home/taps/home_tap/home_tap.dart';
+import 'package:fruits_app/core/ui/home/taps/more/more_tap.dart';
+import 'package:fruits_app/core/ui/home/taps/order/ordars_tap.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -15,11 +15,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
-  List<Widget> tabs = [HomeTap(), OrdarsTap(), CartTap(), FaveTap(), MenuTap()];
-
-  // حالة الفلتر
-  
-
+  List<Widget> tabs = [HomeTap(), OrdarsTap(), CartTap(), FaveTap(), MoreTap()];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -57,7 +53,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 icon: Icon(Icons.shopping_cart), label: "Cart"),
             BottomNavigationBarItem(
                 icon: Icon(Icons.favorite), label: "Fave"),
-            BottomNavigationBarItem(icon: Icon(Icons.menu), label: "Menu"),
+            BottomNavigationBarItem(icon: Icon(Icons.menu), label: "More"),
           ],
         ),
       ),

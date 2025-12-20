@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fruits_app/core/authentication/forgetpassword/forget_password.dart';
 import 'package:fruits_app/core/authentication/validation/validation.dart';
 import 'package:fruits_app/core/ui/home/home_screen.dart';
 import 'package:fruits_app/widgets/custom_filledButton_button.dart';
@@ -16,6 +17,8 @@ String selectedCountryCode = "KW";
 class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
+    var height = MediaQuery.of(context).size.height;
+     var width = MediaQuery.of(context).size.width;
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -42,13 +45,12 @@ class _LoginScreenState extends State<LoginScreen> {
                       fontWeight: FontWeight.w900,
                     ),
                   ),
-                  const SizedBox(height: 10),
+                  SizedBox(height: height * 0.02),
                   const Text(
                     "Sign Up to Wikala",
                     style: TextStyle(color: Color(0xff204F38), fontSize: 24),
                   ),
-                  const SizedBox(height: 30),
-
+          SizedBox(height: height * 0.01),
                   // ======= Phone Number with WhatsApp ==========
                   Align(
                     alignment: Alignment.centerLeft,
@@ -61,7 +63,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 6),
+                 SizedBox(height: height * 0.001),
                   Container(
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(30),
@@ -69,7 +71,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     child: Row(
                       children: [
-                        const SizedBox(width: 8),
+                       SizedBox(width: width*0.01),
                         DropdownButton<String>(
                           value: selectedCountryCode,
                           underline: const SizedBox(),
@@ -85,7 +87,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           },
                         ),
                         Container(height: 25, width: 1, color: Colors.grey),
-                        const SizedBox(width: 8),
+                         SizedBox(width: width*0.01),
                         Expanded(
                           child: TextFormField(
                             autovalidateMode:
@@ -105,11 +107,11 @@ class _LoginScreenState extends State<LoginScreen> {
                       ],
                     ),
                   ),
-                  SizedBox(height: 20),
+                  SizedBox(height: height * 0.02),
                   Align(
                     alignment: Alignment.centerLeft,
                     child: const Text(
-                      "Phone Number with WhatsApp *",
+                      "Paaword *",
                       style: TextStyle(
                         color: Colors.grey,
                         fontSize: 14,
@@ -117,7 +119,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ),
                   ),
-                  SizedBox(height: 6),
+                 SizedBox(height: height * 0.001),
                   // Name Field
                   TextFormField(
                     autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -140,12 +142,14 @@ class _LoginScreenState extends State<LoginScreen> {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       TextButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.pushNamed(context, ForgetPassword.routeName);
+                        },
                         child: const Text("Forgot Password?", style: TextStyle(color: Color(0xff235C95)),),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 20),
+                 SizedBox(height: height * 0.03),
 
                   // Sign Up Button
                   CustomFilledButton(

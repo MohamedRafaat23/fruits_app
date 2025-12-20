@@ -15,13 +15,15 @@ class OnboardingPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+        var height = MediaQuery.of(context).size.height;
+
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
         Image.asset(image),
-        const SizedBox(height: 20),
+        SizedBox(height: height * 0.02),
         Text(title),
-        const SizedBox(height: 10),
+        SizedBox(height: height * 0.02),
         Text(description),
       ],
     );

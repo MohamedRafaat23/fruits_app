@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:fruits_app/core/ui/home/taps/home/home_tap/seller_content.dart';
+import 'package:fruits_app/core/ui/home/taps/home_tap/seller_content.dart';
 
 class SellerCard extends StatelessWidget {
-  final bool isOpen;
+  final bool ?isOpen;
   final String name;
   final String category;
-  final String distance;
+  final String ?distance;
   final String delivery;
-  final VoidCallback? onTap;// ⬅️ عشان تقدر تحدد السلوك لما تدوس عليه
+  final VoidCallback? onTap;
   final String? image;
   const SellerCard({
     super.key,
-    required this.isOpen,
+    this.isOpen,
     required this.name,
     required this.category,
-    required this.distance,
+   this.distance,
     required this.delivery,
     this.onTap,
     this.image,
@@ -70,9 +70,9 @@ class SellerCard extends StatelessWidget {
               Row(
                 children: [
                   Text(
-                    isOpen ? "Open" : "Close",
+                    isOpen?? false ? "Open" : "Close",
                     style: TextStyle(
-                      color: isOpen ? Colors.green : Colors.red,
+                      color: isOpen??false ? Colors.green : Colors.red,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -82,7 +82,7 @@ class SellerCard extends StatelessWidget {
                   const Icon(Icons.location_on_outlined,
                       color: Colors.green, size: 16),
                   const SizedBox(width: 4),
-                  Text(distance),
+                  Text(distance??""),
                 ],
               ),
             ],
